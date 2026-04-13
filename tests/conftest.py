@@ -6,9 +6,35 @@ available to all test files without needing to import them.
 """
 
 import pytest
+from unittest.mock import Mock
+from src.domain.ports.llm_provider import LLMProvider
+from src.domain.ports.conversation_repository import ConversationRepository
 from src.domain.model.chat_history import ChatHistory
 from src.domain.model.message import Message
 from src.domain.model.role import Role
+
+
+@pytest.fixture
+def mock_llm_provider():
+    """
+    Create a mock LLM provider for testing.
+
+    Returns a Mock object that implements the LLMProvider interface
+    with sensible default behavior.
+    """
+    mock = Mock(spec=LLMProvider)
+    mock.generate_response.return_value = "This is a mocked response"
+    return mock
+
+
+@pytest.fixture
+def mock_storage_service():
+    """
+    Create a mock storage service for testing.
+
+    Returns a Mock object that implements the ConversationRepository interface.
+    """
+    return Mock(spec=ConversationRepository)
 
 
 @pytest.fixture
