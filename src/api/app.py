@@ -50,3 +50,6 @@ def create_default_app() -> FastAPI:
     storage = JSONStorageAdapter()
 
     return create_app(llm_provider, storage)
+
+
+app = create_default_app()
