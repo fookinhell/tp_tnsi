@@ -1,0 +1,64 @@
+<!-- Slide 13 : Cadrer l'IA -->
+<section class="slide compact" id="slide-13">
+  <div class="slide-footer-text">IA et code</div>
+
+  <h2>Cadrer l'IA : le fichier d'instructions</h2>
+
+  <div class="two-cols" style="align-items: start">
+    <!-- Le fichier -->
+    <div class="card">
+      <h3 style="margin-bottom: 10px">
+        <code>.github/copilot-instructions.md</code>
+      </h3>
+      <pre><code class="language-markdown"># Copilot Instructions
+
+## Hexagonal Architecture Rules
+- Domain has no dependency on infrastructure.
+- Ports live in domain, adapters in infrastructure.
+- Inject dependencies through constructors.
+
+## TDD Workflow
+- Start with a failing test.
+- Implement the minimum code to pass.
+- Refactor only after tests are green.
+
+## Python Style
+- Prefer dataclasses, enums, type hints.
+- Keep functions and classes small.
+- Avoid cleverness; prefer explicit code.
+
+## Testing
+- Use pytest fixtures for shared setup.
+- Mock external services at the boundary.
+- Keep tests isolated and deterministic.</code></pre>
+    </div>
+
+    <!-- Explications -->
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div class="card">
+        <h3 style="color: var(--accent-2); margin-bottom: 6px">
+          Comment ça marche
+        </h3>
+        <p style="font-size: 1.1rem; margin: 0">
+          Copilot lit ce fichier et adapte ses suggestions au projet.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--accent-2); margin-bottom: 6px">
+          Ce qu'on y met
+        </h3>
+        <ul style="margin: 0">
+          <li>Conventions d'architecture</li>
+          <li>Workflow TDD</li>
+          <li>Style de code</li>
+          <li>Règles de test</li>
+        </ul>
+      </div>
+
+      <div class="callout warning" style="font-size: 1.1rem">
+        On ne laisse pas un stagiaire coder sans consignes. Pareil pour l'IA.
+      </div>
+    </div>
+  </div>
+</section>

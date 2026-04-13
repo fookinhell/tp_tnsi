@@ -1,0 +1,72 @@
+<!-- Slide 12 : L'IA pour coder -->
+<section class="slide compact" id="slide-12">
+  <div class="slide-footer-text">IA et code</div>
+
+  <h2>L'IA écrit du code. Et alors ?</h2>
+
+  <div class="two-cols" style="align-items: start">
+    <!-- Sans cadre -->
+    <div class="card bad-code">
+      <span class="badge-bad">Sans consignes</span>
+      <pre><code class="language-python">import cohere
+
+class ChatService:
+    def __init__(self):
+        self.client = cohere.ClientV2(
+            api_key="sk-abc123"
+        )
+        self.history = []
+
+    def chat(self, msg):
+        self.history.append({
+            "role": "user", "content": msg
+        })
+        r = self.client.chat(
+            model="command-r-plus",
+            messages=self.history,
+        )
+        reply = r.message.content[0].text
+        self.history.append({
+            "role": "assistant",
+            "content": reply,
+        })
+        return reply</code></pre>
+    </div>
+
+    <!-- Avec cadre -->
+    <div class="card good-code">
+      <span class="badge-good">Avec instructions</span>
+      <pre><code class="language-python">class ChatService:
+    """Orchestre l'envoi de messages."""
+
+    def __init__(
+        self, llm_provider: LLMProvider
+    ):
+        self._llm = llm_provider
+
+    def send_message(
+        self,
+        history: ChatHistory,
+        user_input: str,
+    ) -> str:
+        message = Message(
+            role=Role.USER,
+            content=user_input,
+        )
+        history.add_message(message)
+
+        response_text = (
+            self._llm.generate_response(
+                history.get_messages()
+            )
+        )
+
+        reply = Message(
+            role=Role.ASSISTANT,
+            content=response_text,
+        )
+        history.add_message(reply)
+        return response_text</code></pre>
+    </div>
+  </div>
+</section>

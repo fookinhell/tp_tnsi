@@ -1,0 +1,61 @@
+<!-- Slide 10 : TDD - le cycle -->
+<section class="slide compact" id="slide-10">
+  <div class="slide-footer-text">TDD</div>
+
+  <h2>TDD : écrire les tests d'abord</h2>
+
+  <!-- Cycle visuel -->
+  <div class="tdd-cycle" style="margin: 10px 0">
+    <div class="tdd-step red">
+      <div class="step-icon">🔴</div>
+      <div class="step-title" style="color: var(--bad)">RED</div>
+      <div class="step-desc">Écrire un test<br />qui échoue.</div>
+    </div>
+
+    <div class="tdd-arrow">→</div>
+
+    <div class="tdd-step green">
+      <div class="step-icon">🟢</div>
+      <div class="step-title" style="color: var(--good)">GREEN</div>
+      <div class="step-desc">
+        Le minimum de code<br />pour que le test passe.
+      </div>
+    </div>
+
+    <div class="tdd-arrow">→</div>
+
+    <div class="tdd-step blue">
+      <div class="step-icon">🔵</div>
+      <div class="step-title" style="color: var(--accent)">REFACTOR</div>
+      <div class="step-desc">
+        Améliorer le code<br />sans changer le<br />
+        comportement.
+      </div>
+    </div>
+
+    <div class="tdd-arrow" style="transform: rotate(180deg) translateY(-8px)">
+      ↩
+    </div>
+  </div>
+
+  <div class="two-cols" style="margin-top: 8px">
+    <div class="card">
+      <h3 style="margin-bottom: 6px">Pourquoi</h3>
+      <ul style="margin: 0">
+        <li><strong>Documentation vivante</strong> du comportement attendu</li>
+        <li><strong>Filet de sécurité</strong> pour refactorer sans peur</li>
+        <li>
+          <strong>Design émergent</strong> : interfaces avant implémentation
+        </li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom: 6px">En pratique</h3>
+      <ul style="margin: 0">
+        <li><code>pytest</code> : simple, rapide, lisible</li>
+        <li>Exécuter souvent : <code>pytest tests/ -v</code></li>
+        <li>Mocker les dépendances externes</li>
+      </ul>
+    </div>
+  </div>
+</section>

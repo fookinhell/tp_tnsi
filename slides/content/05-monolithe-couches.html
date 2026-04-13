@@ -1,0 +1,44 @@
+<!-- Slide 5 : Monolithe et couches -->
+<section class="slide compact" id="slide-5">
+  <div class="slide-footer-text">Architectures</div>
+
+  <h2>Monolithe et architecture en couches</h2>
+
+  <div class="two-cols" style="align-items: start">
+    <!-- Monolithe -->
+    <div class="card">
+      <h3 style="text-align: center; margin-bottom: 12px">Monolithe</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 1rem; margin-bottom: 14px">
+┌──────────────────────────────────┐
+│  UI + Logique + Base de données  │
+│  + API + Config + ...            │
+│  → Un seul bloc déployable       │
+└──────────────────────────────────┘</pre>
+      <p style="color: var(--good)">✅ Simple à démarrer</p>
+      <p style="color: var(--bad)">❌ Tout est couplé, difficile à scaler</p>
+    </div>
+
+    <!-- Couches -->
+    <div class="card">
+      <h3 style="text-align: center; margin-bottom: 12px">
+        Architecture en couches
+      </h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 1rem; margin-bottom: 14px">
+┌──────────────────┐
+│   Présentation   │  ← UI
+├──────────────────┤
+│      │           │
+│      ▼           │
+│  Logique métier  │  ← Services
+├──────────────────┤
+│      │           │
+│      ▼           │
+│  Accès données   │  ← SQL, fichiers
+└──────────────────┘</pre>
+      <p style="color: var(--good)">✅ Meilleure séparation</p>
+      <p style="color: var(--bad)">❌ Dépendances vers le bas uniquement</p>
+    </div>
+  </div>
+</section>

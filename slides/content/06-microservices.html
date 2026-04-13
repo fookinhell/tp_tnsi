@@ -1,0 +1,55 @@
+<!-- Slide 6 : Microservices -->
+<section class="slide compact" id="slide-6">
+  <div class="slide-footer-text">Architectures</div>
+
+  <h2>Microservices</h2>
+
+  <div class="two-cols" style="align-items: start">
+    <div>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.95rem; margin-bottom: 12px">
+┌──────────┐  HTTP  ┌──────────┐
+│  Auth    │◄──────►│  Users   │
+└────┬─────┘        └────┬─────┘
+     │ DB                │ DB
+┌────▼─────┐        ┌────▼─────┐
+│ Postgres │        │  MongoDB │
+└──────────┘        └──────────┘
+
+┌──────────┐  Event ┌──────────┐
+│  Orders  │───────►│  Notifs  │
+└────┬─────┘        └──────────┘
+     │ DB
+┌────▼─────┐
+│  MySQL   │
+└──────────┘</pre>
+      <p style="font-size: 1rem; color: var(--muted); margin: 0">
+        Chaque service a sa base et son déploiement.
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div class="card">
+        <h3 style="color: var(--good); margin-bottom: 6px">Avantages</h3>
+        <ul style="margin: 0">
+          <li>Déploiement indépendant de chaque service</li>
+          <li>Scalabilité ciblée, liberté techno par service</li>
+          <li>Équipes autonomes</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--bad); margin-bottom: 6px">Inconvénients</h3>
+        <ul style="margin: 0">
+          <li>Complexité réseau (latence, pannes partielles)</li>
+          <li>Cohérence des données entre services</li>
+          <li>Debugging distribué, coût d'infrastructure</li>
+        </ul>
+      </div>
+
+      <div class="callout warning" style="font-size: 1rem">
+        Pertinent pour de grandes équipes. Rarement nécessaire au démarrage.
+      </div>
+    </div>
+  </div>
+</section>

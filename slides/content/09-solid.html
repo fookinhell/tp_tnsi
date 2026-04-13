@@ -1,0 +1,57 @@
+<!-- Slide 9 : Principes SOLID -->
+<section class="slide" id="slide-9">
+  <div class="slide-footer-text">SOLID</div>
+
+  <h2>SOLID : 5 principes pour du code robuste</h2>
+
+  <div class="solid-grid">
+    <div class="card solid-card">
+      <div class="letter">S</div>
+      <div class="principle-name">Single Responsibility</div>
+      <div class="principle-desc">
+        Une classe fait une seule chose.
+        <code>Message</code> porte un message.
+        <code>ChatService</code> orchestre une conversation.
+      </div>
+    </div>
+
+    <div class="card solid-card">
+      <div class="letter">O</div>
+      <div class="principle-name">Open / Closed</div>
+      <div class="principle-desc">
+        Ouvert à l'extension, fermé à la modification. On ajoute un
+        <code>OpenAIAdapter</code> sans modifier le moindre fichier existant.
+      </div>
+    </div>
+
+    <div class="card solid-card">
+      <div class="letter">L</div>
+      <div class="principle-name">Liskov Substitution</div>
+      <div class="principle-desc">
+        Tout adapter peut remplacer un autre sans rien casser.
+        <code>JSONStorage</code> et <code>SQLiteStorage</code>
+        sont interchangeables.
+      </div>
+    </div>
+
+    <div class="card solid-card">
+      <div class="letter">I</div>
+      <div class="principle-name">Interface Segregation</div>
+      <div class="principle-desc">
+        Des interfaces petites et ciblées.
+        <code>LLMProvider</code> a une seule méthode. Pas besoin d'en
+        implémenter dix pour s'en servir.
+      </div>
+    </div>
+
+    <div class="card solid-card">
+      <div class="letter">D</div>
+      <div class="principle-name">Dependency Inversion</div>
+      <div class="principle-desc">
+        On dépend d'abstractions, pas de concret.
+        <code>ChatService</code> connaît <code>LLMProvider</code>, pas
+        <code>CohereAdapter</code>.
+      </div>
+    </div>
+  </div>
+</section>

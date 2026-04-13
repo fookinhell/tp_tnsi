@@ -1,0 +1,67 @@
+<!-- Slide 4 : Panorama des architectures -->
+<section class="slide" id="slide-4">
+  <div class="slide-footer-text">Architectures</div>
+
+  <h2>Organiser son code : les grandes familles</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
+    <!-- Monolithe -->
+    <div class="card archi-card">
+      <h3>Monolithe</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.9rem; text-align: center; padding: 10px">
+┌──────────────┐
+│              │
+│   TOUT ICI   │
+│              │
+└──────────────┘</pre>
+      <p>Un seul bloc. Simple au départ, dur à faire évoluer.</p>
+    </div>
+
+    <!-- Couches -->
+    <div class="card archi-card">
+      <h3>Couches</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.9rem; text-align: center; padding: 10px">
+┌──────────────┐
+│ Présentation │
+├──────────────┤
+│   Logique    │
+├──────────────┤
+│   Données    │
+└──────────────┘</pre>
+      <p>Séparation par couche, mais dépendances vers le bas.</p>
+    </div>
+
+    <!-- Microservices -->
+    <div class="card archi-card">
+      <h3>Microservices</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.9rem; text-align: center; padding: 10px">
+┌────┐ ┌────┐
+│ S1 │↔│ S2 │
+└────┘ └────┘
+   ↕      ↕
+┌────┐ ┌────┐
+│ S3 │↔│ S4 │
+└────┘ └────┘</pre>
+      <p>Services indépendants. Flexible, mais complexe.</p>
+    </div>
+
+    <!-- Hexagonale -->
+    <div class="card archi-card selected">
+      <h3>Hexagonale ✦</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.9rem; text-align: center; padding: 10px">
+    Entrée
+      ↓
+┌───────────┐
+│  DOMAINE  │
+│   (pur)   │
+└───────────┘
+      ↓
+    Sortie</pre>
+      <p>Le domaine au centre, indépendant du reste.</p>
+    </div>
+  </div>
+</section>

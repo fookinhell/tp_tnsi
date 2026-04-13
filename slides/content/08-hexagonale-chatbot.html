@@ -1,0 +1,69 @@
+<!-- Slide 8 : Architecture hexagonale - notre chatbot -->
+<section class="slide compact" id="slide-8">
+  <div class="slide-footer-text">Architecture hexagonale</div>
+
+  <h2>Appliqué à notre chatbot</h2>
+
+  <div class="two-cols" style="align-items: start">
+    <!-- Structure du projet -->
+    <div class="card">
+      <h3 style="margin-bottom: 10px">Structure du projet</h3>
+      <!-- prettier-ignore -->
+      <pre class="diagram" style="font-size: 0.95rem">
+src/
+├── <span style="color: var(--accent)">domain/</span>                  ← Cœur métier (pur !)
+│   ├── <span style="color: var(--accent)">model/</span>
+│   │   ├── role.py           Enum : USER, ASSISTANT
+│   │   ├── message.py        Dataclass immutable
+│   │   └── chat_history.py   Collection de messages
+│   ├── <span style="color: var(--accent-2)">ports/</span>
+│   │   ├── llm_provider.py       Interface IA
+│   │   └── conversation_repository.py
+│   └── <span style="color: var(--accent)">services/</span>
+│       └── chat_service.py   Orchestration
+│
+└── <span style="color: var(--good)">infrastructure/</span>          ← Adapters concrets
+    ├── llm/
+    │   └── cohere_adapter.py     → LLMProvider
+    └── storage/
+        ├── json_storage_adapter.py   → Repository
+        └── sqlite_storage_adapter.py → Repository</pre>
+    </div>
+
+    <!-- Correspondance ports / adapters -->
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div class="card">
+        <h3 style="color: var(--accent-2); margin-bottom: 10px">
+          Les ports (dans le domaine)
+        </h3>
+        <pre><code class="language-python">from abc import ABC, abstractmethod
+
+class LLMProvider(ABC):
+    """J'ai besoin de générer du texte."""
+
+    @abstractmethod
+    def generate_response(
+        self, messages: list[Message]
+    ) -> str:
+        ...</code></pre>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--good); margin-bottom: 10px">
+          Un adapter (dans l'infrastructure)
+        </h3>
+        <pre><code class="language-python">class CohereAdapter(LLMProvider):
+    """J'utilise Cohere pour le faire."""
+
+    def generate_response(
+        self, messages: list[Message]
+    ) -> str:
+        response = self._client.chat(
+            model=self._model,
+            messages=self._convert(messages),
+        )
+        return response.message.content[0].text</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
