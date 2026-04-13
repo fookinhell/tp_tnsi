@@ -14,8 +14,9 @@ Write-Host "[1/5] Verification de Python..." -ForegroundColor Yellow
 try {
     $pythonVersion = python --version 2>&1
     Write-Host "  OK : $pythonVersion" -ForegroundColor Green
-} catch {
-    Write-Host "  ERREUR : Python n'est pas installe ou pas dans le PATH." -ForegroundColor Red
+}
+catch {
+    Write-Host "  ERREUR : Python n'est pas installé ou pas dans le PATH." -ForegroundColor Red
     Write-Host "  Telecharger : https://www.python.org/downloads/" -ForegroundColor Red
     Write-Host "  Cocher 'Add Python to PATH' lors de l'installation." -ForegroundColor Red
     exit 1
@@ -26,8 +27,9 @@ Write-Host "[2/5] Verification de Git..." -ForegroundColor Yellow
 try {
     $gitVersion = git --version 2>&1
     Write-Host "  OK : $gitVersion" -ForegroundColor Green
-} catch {
-    Write-Host "  ERREUR : Git n'est pas installe ou pas dans le PATH." -ForegroundColor Red
+}
+catch {
+    Write-Host "  ERREUR : Git n'est pas installé ou pas dans le PATH." -ForegroundColor Red
     Write-Host "  Telecharger : https://git-scm.com/" -ForegroundColor Red
     exit 1
 }
@@ -36,7 +38,8 @@ try {
 Write-Host "[3/5] Creation de l'environnement virtuel..." -ForegroundColor Yellow
 if (Test-Path ".venv") {
     Write-Host "  L'environnement .venv existe deja, on le reutilise." -ForegroundColor Yellow
-} else {
+}
+else {
     python -m venv .venv
     Write-Host "  OK : environnement .venv cree." -ForegroundColor Green
 }
@@ -52,7 +55,8 @@ Write-Host "  OK : dependances installees." -ForegroundColor Green
 Write-Host "[5/5] Configuration de la cle API..." -ForegroundColor Yellow
 if (Test-Path ".env") {
     Write-Host "  Le fichier .env existe deja." -ForegroundColor Yellow
-} else {
+}
+else {
     Copy-Item ".env.template" ".env"
     Write-Host "  Fichier .env cree depuis .env.template." -ForegroundColor Green
     Write-Host ""

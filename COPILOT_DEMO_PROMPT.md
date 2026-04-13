@@ -26,30 +26,30 @@ Le projet doit être construit de manière incrémentale, étape par étape. Pou
 
 Voici les 7 étapes à suivre dans l'ordre :
 
-**Étape 1 — Modèle de domaine :**
+**Étape 1 - Modèle de domaine :**
 - `Role` : un enum (str, Enum) avec USER, ASSISTANT, SYSTEM
 - `Message` : une dataclass frozen avec role, content, timestamp (auto-généré), validation du contenu non vide
 - `ChatHistory` : un wrapper autour d'une liste de Messages avec add_message, get_last_message, get_messages_by_role, get_context_window(n), clear, et les dunder __len__, __iter__, __getitem__
 
-**Étape 2 — Ports (interfaces) :**
+**Étape 2 - Ports (interfaces) :**
 - `LLMProvider` : ABC avec generate_response(messages, context) -> str
 - `ConversationRepository` : ABC avec save/load/delete/list_conversations
 
-**Étape 3 — Services métier :**
+**Étape 3 - Services métier :**
 - `ChatService` : orchestration avec LLMProvider (obligatoire), context_window_size configurable
 - `ConversationService` : gestion du cycle de vie des conversations avec ConversationRepository
 
-**Étape 4 — Adaptateur LLM :**
+**Étape 4 - Adaptateur LLM :**
 - `CohereAdapter` : implémente LLMProvider avec cohere.ClientV2, modèle "command-a-03-2025"
 
-**Étape 5 — Adaptateurs de stockage :**
+**Étape 5 - Adaptateurs de stockage :**
 - `JSONStorageAdapter` : persistance en fichiers JSON
 - `SQLiteStorageAdapter` : persistance en SQLite avec deux tables
 
-**Étape 6 — API REST :**
+**Étape 6 - API REST :**
 - FastAPI avec pattern factory, schemas Pydantic, ChatController avec APIRouter
 
-**Étape 7 — Interface Streamlit :**
+**Étape 7 - Interface Streamlit :**
 - Application complète avec sidebar, gestion des conversations, upload de fichiers pour le contexte
 
 Commence par l'étape 1. Crée les tests d'abord, puis le code de production.
